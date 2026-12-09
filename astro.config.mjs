@@ -54,6 +54,7 @@ export default defineConfig({
 			// each page's frontmatter (`sidebar: { order, label }`).
 			sidebar: [
 				{ label: 'Getting Started', items: [{ autogenerate: { directory: 'getting-started' } }] },
+				{ label: 'Self-hosting', items: [{ autogenerate: { directory: 'self-hosting' } }] },
 				{ label: 'Core Concepts', items: [{ autogenerate: { directory: 'concepts' } }] },
 				{ label: 'Guides', items: [{ autogenerate: { directory: 'guides' } }] },
 				{ label: 'Account', items: [{ autogenerate: { directory: 'account' } }] },
@@ -61,7 +62,6 @@ export default defineConfig({
 					{ label: 'pytest', items: [{ autogenerate: { directory: 'reporter/pytest' } }] },
 					{ label: 'Vitest', items: [{ autogenerate: { directory: 'reporter/vitest' } }] },
 				{ label: 'Integrations', items: [{ autogenerate: { directory: 'integrations' } }] },
-				{ label: 'Self-hosting', items: [{ autogenerate: { directory: 'self-hosting' } }] },
 				{ label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
 			],
 		}),
