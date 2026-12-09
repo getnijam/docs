@@ -48,9 +48,9 @@ scopes for you:
 
 - **From the dashboard.** Sign in as an organization admin and open **Integrations**, then
   **Slack**. While Slack is not configured, the page has a **Create the Slack app on Slack** button
-  that opens Slack's **Create an app** dialog with the manifest for your instance. The button appears
-  once `API_PUBLIC_URL` uses HTTPS. The dashboard only builds the link: it stores nothing, and the
-  app's credentials still go in `.env`.
+  that opens Slack's **Create an app** dialog with the manifest for your instance. The button stays
+  disabled until `API_PUBLIC_URL` uses HTTPS. The dashboard only builds the link: it stores nothing,
+  and the app's credentials still go in `.env`.
 - **From the manifest.** Open [api.slack.com/apps](https://api.slack.com/apps), choose
   **Create New App**, then **From a manifest**, pick the workspace that will own the app and paste
   this, with your own address in `redirect_urls`:
