@@ -1,6 +1,6 @@
 ---
 title: Hosted sandbox limits
-description: What nijam.dev allows, what happens when an organization reaches 100 test results in a monthly cycle, and what to do when you need more.
+description: What nijam.dev allows, what happens when an organization reaches 1,000 test results in a monthly cycle, and what to do when you need more.
 sidebar:
   order: 6
 ---
@@ -13,7 +13,7 @@ set.
 
 |                 | nijam.dev                                                | Your own instance           |
 | --------------- | -------------------------------------------------------- | --------------------------- |
-| Test results    | **100** per organization per monthly cycle               | No limit unless you set one |
+| Test results    | **1,000** per organization per monthly cycle             | No limit unless you set one |
 | Organizations   | **1** per account. Joining by invitation is not limited. | No limit unless you set one |
 | Members         | No limit                                                 | No limit                    |
 | Single sign-on  | Not available                                            | Available                   |
@@ -21,19 +21,20 @@ set.
 
 The sandbox is free. There is nothing to buy and no way to raise its limits.
 
-100 test results is about one small run. Most real suites reach the limit on their first or second CI
-run. That is intended: the sandbox is for a first look, and daily CI belongs on your own instance.
+1,000 test results is a few runs of a small suite. A suite that runs on every push reaches the limit
+within days. That is intended: the sandbox is for a first look, and daily CI belongs on your own
+instance.
 
 ## How test results are counted
 
 - **One test result is one reported attempt.** Retries and shards count. Playwright, pytest and Vitest
   count the same.
-- **The count is per organization.** Each organization has its own 100.
+- **The count is per organization.** Each organization has its own 1,000.
 - **The cycle follows the organization.** It starts on the day of the month the organization was
   created and resets at midnight UTC. An organization created on the 15th resets on the 15th of every
   month.
-- **The batch that crosses the limit is stored in full**, so the count can end above 100, for example
-  112 of 100.
+- **The batch that crosses the limit is stored in full**, so the count can end above 1,000, for
+  example 1,012 of 1,000.
 
 The organization's **Usage** screen shows the count for the current cycle and the reset date.
 [How the monthly cycle counts](/self-hosting/configuration/#how-the-monthly-cycle-counts) has the full
@@ -52,7 +53,7 @@ rules.
 The reporter logs this once per run, then stops sending for the rest of that run:
 
 ```text
-[nijam] Monthly test limit reached for this organization (100 of 100).
+[nijam] Monthly test limit reached for this organization (1000 of 1000).
 [nijam] Results past the limit were not recorded. Reporting resumes Dec 15, 2026.
 [nijam] Your test run is unaffected. No limit on your own instance: https://nijam.dev/self-host
 ```
@@ -74,7 +75,7 @@ disabled.
 The limit counts organizations you create, not organizations you belong to. Accepting an invitation is
 never limited, so you can be a member of any number.
 
-Organizations created before this limit existed stay and keep working, each with its own 100 test
+Organizations created before this limit existed stay and keep working, each with its own 1,000 test
 results per cycle.
 
 ## No single sign-on

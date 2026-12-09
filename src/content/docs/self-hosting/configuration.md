@@ -125,7 +125,7 @@ stops the API at boot, so a typo cannot turn a limited instance into an unlimite
 There is no member limit and no variable for one. An organization can have any number of members.
 
 :::note[What nijam.dev sets]
-nijam.dev runs with `MAX_TESTS_PER_MONTH=100` and `MAX_ORGS_PER_USER=1`, keeps sign-up open, and leaves
+nijam.dev runs with `MAX_TESTS_PER_MONTH=1000` and `MAX_ORGS_PER_USER=1`, keeps sign-up open, and leaves
 the single sign-on variables unset. It is otherwise the same API as your instance. See
 [Hosted sandbox limits](/self-hosting/hosted-sandbox/).
 :::
@@ -140,7 +140,7 @@ the single sign-on variables unset. It is otherwise the same API as your instanc
   count the same.
 - **The batch that crosses the limit is stored in full.** The check runs before each batch of results is
   stored, and the next batch is refused. A batch is never cut in the middle, which is why a count can
-  end above the limit, for example 112 of 100.
+  end above the limit, for example 1,012 of 1,000.
 - **Past the limit nothing is recorded.** The reporter logs the limit once, stops sending for the rest of
   the run, and leaves the exit code of your test run alone. Results it did not send are not sent later.
   Reporting resumes when the cycle resets.

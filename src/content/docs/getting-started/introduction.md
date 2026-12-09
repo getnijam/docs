@@ -61,7 +61,7 @@ they run the same software:
   storage bucket. Every feature is included, [single sign-on](/self-hosting/single-sign-on/) too, and
   there are no limits unless you set them. Start with [Deploy](/self-hosting/deploy/).
 - **The hosted sandbox.** [nijam.dev](https://www.nijam.dev) is a free instance for a first look. It
-  records up to **100 test results per organization per monthly cycle**, allows **one organization per
+  records up to **1,000 test results per organization per monthly cycle**, allows **one organization per
   account**, and has every feature except single sign-on. See
   [Hosted sandbox limits](/self-hosting/hosted-sandbox/).
 

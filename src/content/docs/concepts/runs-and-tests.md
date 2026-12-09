@@ -59,7 +59,7 @@ The count only matters on an instance with a limit:
 
 - **An instance you run** has no limit unless its operator sets
   [`MAX_TESTS_PER_MONTH`](/self-hosting/configuration/#limits).
-- **nijam.dev**, the hosted sandbox, allows **100 test results per organization per cycle**. Past that,
+- **nijam.dev**, the hosted sandbox, allows **1,000 test results per organization per cycle**. Past that,
   results are not recorded until the cycle resets. Your CI is never failed.
 
 See [Hosted sandbox limits](/self-hosting/hosted-sandbox/) for what happens at the limit, and
