@@ -97,7 +97,7 @@ from [GitHub sign-in](/self-hosting/configuration/#optional-integrations), which
      `<WEB_URL>` and `<API_PUBLIC_URL>`:
 
      ```text
-     https://github.com/settings/apps/new?name=<app-name>&url=<WEB_URL>&setup_url=<API_PUBLIC_URL>/v1/integrations/github/setup&setup_on_update=true&request_oauth_on_install=false&public=false&webhook_active=false&checks=write&pull_requests=write&metadata=read
+     https://github.com/settings/apps/new?name=<app-name>&description=Posts+a+check+and+a+test+results+comment+on+pull+requests+whose+tests+report+to+Nijam.&url=<WEB_URL>&setup_url=<API_PUBLIC_URL>/v1/integrations/github/setup&setup_on_update=true&request_oauth_on_install=false&public=false&webhook_active=false&checks=write&pull_requests=write&metadata=read
      ```
 
      For an organization, start the link with
