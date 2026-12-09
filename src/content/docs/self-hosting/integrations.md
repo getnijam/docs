@@ -43,6 +43,49 @@ Slack: put the API on a domain with TLS first.
 
 ### 1. Create the Slack app
 
+The quickest way is to create the app from Nijam's app manifest, which sets the redirect URL and the
+scopes for you:
+
+- **From the dashboard.** Sign in as an organization admin and open **Integrations**, then
+  **Slack**. While Slack is not configured, the page has a **Create the Slack app on Slack** button
+  that opens Slack's **Create an app** dialog with the manifest for your instance. The button appears
+  once `API_PUBLIC_URL` uses HTTPS. The dashboard only builds the link: it stores nothing, and the
+  app's credentials still go in `.env`.
+- **From the manifest.** Open [api.slack.com/apps](https://api.slack.com/apps), choose
+  **Create New App**, then **From a manifest**, pick the workspace that will own the app and paste
+  this, with your own address in `redirect_urls`:
+
+  ```yaml
+  display_information:
+    name: Nijam
+    description: Posts test run summaries from Nijam to your Slack channels.
+  features:
+    bot_user:
+      display_name: Nijam
+      always_online: false
+  oauth_config:
+    redirect_urls:
+      - https://api.nijam.example.com/v1/integrations/slack/callback
+    scopes:
+      bot:
+        - chat:write
+        - chat:write.public
+        - channels:read
+        - groups:read
+        - team:read
+  settings:
+    org_deploy_enabled: false
+    socket_mode_enabled: false
+    token_rotation_enabled: false
+  ```
+
+  Slack also opens this from a link: `https://api.slack.com/apps?new_app=1&manifest_yaml=` followed by
+  the manifest, URL-encoded. See Slack's
+  [app manifest guide](https://docs.slack.dev/app-manifests/configuring-apps-with-app-manifests).
+
+Either way, create the app, then continue at step 4 below. To set it up by hand instead, follow every
+step:
+
 1. Open [api.slack.com/apps](https://api.slack.com/apps) and choose **Create New App**, then
    **From scratch**. Name it (for example "Nijam") and pick the workspace that will own it.
 2. Open **OAuth & Permissions**. Under **Redirect URLs**, add:
