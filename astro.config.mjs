@@ -15,6 +15,15 @@ export default defineConfig({
 		'/reporter/ci-integration/': '/reporter/playwright/ci-integration/',
 		'/reporter/environments/': '/reporter/playwright/environments/',
 		'/reporter/source-and-traces/': '/reporter/playwright/source-and-traces/',
+		// Nijam went open source: plans and bring your own cloud are gone, and single
+		// sign-on moved from the Account group to Self-hosting. Keep the old URLs resolving.
+		'/billing/plans/': '/self-hosting/hosted-sandbox/',
+		'/billing/usage/': '/self-hosting/hosted-sandbox/',
+		'/byoc/': '/self-hosting/deploy/',
+		'/byoc/database/': '/self-hosting/deploy/',
+		'/byoc/storage/': '/self-hosting/deploy/',
+		'/account/sso/': '/self-hosting/single-sign-on/',
+		'/account/sso-okta/': '/self-hosting/single-sign-on-okta/',
 	},
 	// Ensure GitHub-Flavored Markdown (tables, etc.) is applied to .mdx too - the MDX
 	// integration only enables GFM when this is set, so tables render in .mdx like in .md.
@@ -25,7 +34,7 @@ export default defineConfig({
 		starlight({
 			title: 'Nijam Docs',
 			description:
-				'Documentation for Nijam - test analytics for Playwright, pytest, and Vitest. Run history, flakiness scoring, and failure analysis.',
+				'Documentation for Nijam, open source test analytics for Playwright, pytest, and Vitest. Run history, flakiness scoring, and failure analysis.',
 			logo: {
 				src: './src/assets/logo.svg',
 				alt: 'Nijam',
@@ -35,7 +44,7 @@ export default defineConfig({
 			// Adds `collapse={…}` support to code blocks (e.g. the AI prompt on the home
 			// page shows a few lines + copy button, expandable on click).
 			expressiveCode: { plugins: [pluginCollapsibleSections()] },
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/getnijam/pw-reporter' }],
+			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/getnijam/nijam' }],
 			// Link each page to its source on GitHub. Update once the docs repo exists.
 			editLink: {
 				baseUrl: 'https://github.com/getnijam/docs/edit/main/',
@@ -52,8 +61,7 @@ export default defineConfig({
 					{ label: 'pytest', items: [{ autogenerate: { directory: 'reporter/pytest' } }] },
 					{ label: 'Vitest', items: [{ autogenerate: { directory: 'reporter/vitest' } }] },
 				{ label: 'Integrations', items: [{ autogenerate: { directory: 'integrations' } }] },
-				{ label: 'Billing', items: [{ autogenerate: { directory: 'billing' } }] },
-				{ label: 'Bring your own cloud', items: [{ autogenerate: { directory: 'byoc' } }] },
+				{ label: 'Self-hosting', items: [{ autogenerate: { directory: 'self-hosting' } }] },
 				{ label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
 			],
 		}),

@@ -29,7 +29,7 @@ src/content/docs/
     quickstart.mdx           -> /getting-started/quickstart
   concepts/                  -> "Core Concepts" group
   reporter/                  -> "The Reporter" group
-  billing/                   -> "Billing" group
+  self-hosting/              -> "Self-hosting" group
   reference/                 -> "Reference" group
 ```
 
@@ -57,6 +57,11 @@ Create a new folder under `src/content/docs/`, then add one line to `sidebar` in
 ```js
 { label: 'My Group', items: [{ autogenerate: { directory: 'my-folder' } }] }
 ```
+
+### Move or delete a page
+
+Add the old URL to the `redirects` map in `astro.config.mjs`, pointing at the page that replaces it, so
+existing links keep resolving.
 
 ### Use `.md` vs `.mdx`
 

@@ -42,7 +42,7 @@ Each ini key has a matching environment variable; the env var takes precedence.
 | --------------------- | --------------------- | -------- | ----------------------- | ------------------------------------------------------------------------------------------ |
 | `nijam_api_key`       | `NIJAM_API_KEY`       | yes      | -                       | API key from the Nijam dashboard. Set it as a CI secret via the env var.                    |
 | `nijam_project_id`    | `NIJAM_PROJECT_ID`    | yes      | -                       | The project's ID (UUID) from the dashboard.                                                 |
-| `nijam_api_url`       | `NIJAM_API_URL`       | no       | `https://api.nijam.dev` | API base URL. You don't normally need to set this.                                          |
+| `nijam_api_url`       | `NIJAM_API_URL`       | no       | `https://api.nijam.dev` | API base URL. The default is the hosted sandbox. Set it to report to [your own instance](/self-hosting/deploy/#point-a-reporter-at-your-instance). |
 | `nijam_environment`   | `NIJAM_ENVIRONMENT`   | no       | -                       | Free-form deploy tag (e.g. `staging`). Adds a run filter. Runs without it show as **Unset**.|
 | `nijam_upload_source` | -                     | no       | `true`                  | Upload test source so the dashboard renders tests inline. Set `false` to opt out.          |
 | `nijam_auto_complete` | `NIJAM_AUTO_COMPLETE` | no       | `true`                  | Finalize the run when the suite ends. Set `false` for fan-out CI.                           |
