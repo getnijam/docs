@@ -54,7 +54,9 @@ The API applies database migrations on every boot. There is no separate migratio
 start or on an [upgrade](/self-hosting/upgrading/).
 
 Before you rely on the bundled `db` and `storage`, read the `volumes` section of `docker-compose.yml`.
-That is where your history and your artifacts live, and it is what you have to back up.
+That is where your history and your artifacts live, and it is what you have to back up. For a team, read
+[Running it for a team](/self-hosting/running-for-a-team/) first: it recommends a managed database and
+bucket, and covers backups and moving to a new machine.
 
 ## Set your URLs
 
@@ -247,4 +249,5 @@ New runs land on your instance from the next CI run. Runs already on nijam.dev s
 
 - [Configuration](/self-hosting/configuration/): every environment variable, including the optional limits.
 - [Single sign-on](/self-hosting/single-sign-on/): sign in through your identity provider.
+- [Running it for a team](/self-hosting/running-for-a-team/): a managed database and bucket, backups, and a safe copy of `.env`.
 - [Upgrading](/self-hosting/upgrading/): pull, restart, and back up first.
