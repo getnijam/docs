@@ -207,6 +207,9 @@ leaves these variables unset.
 
 Each feature stays off until its variables are set. The rest of the instance is unaffected.
 
+Slack, GitHub checks and GitLab each need an app you register at the provider.
+[Integrations setup](/self-hosting/integrations/) walks through all three.
+
 | Feature                                        | Variables                                                                                   | Register at the provider                                                                                                                                                         |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Google sign-in                                 | `GOOGLE_OAUTH_CLIENT_ID`<br>`GOOGLE_OAUTH_CLIENT_SECRET`<br>`OAUTH_STATE_SECRET`            | A Google OAuth client. Redirect URI `{API_PUBLIC_URL}/v1/auth/oauth/google/callback`.                                                                                            |
