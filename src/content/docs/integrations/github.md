@@ -22,6 +22,12 @@ can't edit it. Org-level changes are applied when you click **Save changes**.
 
 Connecting GitHub is an **organization-level, admin-only** action.
 
+:::note[On an instance you run]
+The Integrations page shows **Not configured on this instance** until the person who runs the instance
+registers a GitHub App and sets its variables. See
+[Integrations setup](/self-hosting/integrations/#github).
+:::
+
 1. Open **Integrations** in the org sidebar and choose **GitHub → Connect**.
 2. You'll be sent to GitHub to **install the Nijam GitHub App** on the organization or account that
    owns your repositories. Grant it access to **all repositories** or just the ones you want Nijam to

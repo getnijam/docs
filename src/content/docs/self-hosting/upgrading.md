@@ -2,7 +2,7 @@
 title: Upgrading
 description: Upgrade a self-hosted Nijam instance. Back up Postgres, pull the new images and restart. Migrations run on boot.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 An upgrade is two commands. The API migrates the database by itself when it starts, so back up Postgres

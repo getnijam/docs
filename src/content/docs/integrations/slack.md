@@ -21,6 +21,12 @@ but can't edit it. Edits are applied when you click **Save changes** - nothing s
 
 Connecting Slack is an **organization-level, admin-only** action.
 
+:::note[On an instance you run]
+The Integrations page shows **Not configured on this instance** until the person who runs the instance
+registers a Slack app and sets its variables. See
+[Integrations setup](/self-hosting/integrations/#slack).
+:::
+
 1. Open **Integrations** in the org sidebar and choose **Add to Slack**.
 2. Authorize the Nijam app in your Slack workspace.
 3. You'll land back on the Slack settings page - pick a **default channel** to start posting.

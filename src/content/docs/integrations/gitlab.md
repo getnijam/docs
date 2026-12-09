@@ -22,6 +22,12 @@ can't edit it. Org-level changes are applied when you click **Save changes**.
 
 Connecting GitLab is an **organization-level, admin-only** action.
 
+:::note[On an instance you run]
+The Integrations page shows **Not configured on this instance** until the person who runs the instance
+registers a GitLab application and sets its variables. See
+[Integrations setup](/self-hosting/integrations/#gitlab).
+:::
+
 1. Open **Integrations** in the org sidebar and choose **GitLab → Connect GitLab**.
 2. You'll be sent to gitlab.com to authorize Nijam.
 3. You'll land back on the GitLab settings page in Nijam, connected.
