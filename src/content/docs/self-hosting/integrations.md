@@ -43,6 +43,49 @@ Slack: put the API on a domain with TLS first.
 
 ### 1. Create the Slack app
 
+The quickest way is to create the app from Nijam's app manifest, which sets the redirect URL and the
+scopes for you:
+
+- **From the dashboard.** Sign in as an organization admin and open **Integrations**, then
+  **Slack**. While Slack is not configured, the page has a **Create the Slack app on Slack** button
+  that opens Slack's **Create an app** dialog with the manifest for your instance. The button stays
+  disabled until `API_PUBLIC_URL` uses HTTPS. The dashboard only builds the link: it stores nothing,
+  and the app's credentials still go in `.env`.
+- **From the manifest.** Open [api.slack.com/apps](https://api.slack.com/apps), choose
+  **Create New App**, then **From a manifest**, pick the workspace that will own the app and paste
+  this, with your own address in `redirect_urls`:
+
+  ```yaml
+  display_information:
+    name: Nijam
+    description: Posts test run summaries from Nijam to your Slack channels.
+  features:
+    bot_user:
+      display_name: Nijam
+      always_online: false
+  oauth_config:
+    redirect_urls:
+      - https://api.nijam.example.com/v1/integrations/slack/callback
+    scopes:
+      bot:
+        - chat:write
+        - chat:write.public
+        - channels:read
+        - groups:read
+        - team:read
+  settings:
+    org_deploy_enabled: false
+    socket_mode_enabled: false
+    token_rotation_enabled: false
+  ```
+
+  Slack also opens this from a link: `https://api.slack.com/apps?new_app=1&manifest_yaml=` followed by
+  the manifest, URL-encoded. See Slack's
+  [app manifest guide](https://docs.slack.dev/app-manifests/configuring-apps-with-app-manifests).
+
+Either way, create the app, then continue at step 4 below. To set it up by hand instead, follow every
+step:
+
 1. Open [api.slack.com/apps](https://api.slack.com/apps) and choose **Create New App**, then
    **From scratch**. Name it (for example "Nijam") and pick the workspace that will own it.
 2. Open **OAuth & Permissions**. Under **Redirect URLs**, add:
@@ -87,10 +130,27 @@ from [GitHub sign-in](/self-hosting/configuration/#optional-integrations), which
 
 ### 1. Register the GitHub App
 
-1. On GitHub, open **Settings**, then **Developer settings**, then **GitHub Apps**, and choose
-   **New GitHub App**. To have an organization own the app, start from that organization's
-   **Settings** instead.
-2. Fill in the form:
+1. Open GitHub's **New GitHub App** form. GitHub can fill it in from a link, so pick one of these:
+   - **From the dashboard.** Sign in as an organization admin and open **Integrations**, then
+     **GitHub**. While GitHub is not configured, the page has a **Register the GitHub App on GitHub**
+     button that opens the form filled in with your instance's addresses. To have a GitHub
+     organization own the app, type its name in **GitHub organization** first. The dashboard only
+     builds the link: it stores nothing, and the app's credentials still go in `.env`.
+   - **From a link you build.** Put your own values in place of `<app-name>` (write spaces as `+`),
+     `<WEB_URL>` and `<API_PUBLIC_URL>`:
+
+     ```text
+     https://github.com/settings/apps/new?name=<app-name>&description=Posts+a+check+and+a+test+results+comment+on+pull+requests+whose+tests+report+to+Nijam.&url=<WEB_URL>&setup_url=<API_PUBLIC_URL>/v1/integrations/github/setup&setup_on_update=true&request_oauth_on_install=false&public=false&webhook_active=false&checks=write&pull_requests=write&metadata=read
+     ```
+
+     For an organization, start the link with
+     `https://github.com/organizations/<organization>/settings/apps/new` instead. GitHub lists
+     these parameters in
+     [Registering a GitHub App using URL parameters](https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-using-url-parameters).
+   - **By hand.** On GitHub, open **Settings**, then **Developer settings**, then **GitHub Apps**,
+     and choose **New GitHub App**. To have an organization own the app, start from that
+     organization's **Settings** instead.
+2. Fill in the form, or check it if a link filled it in:
 
    | Field                                   | Value                                                                                   |
    | --------------------------------------- | --------------------------------------------------------------------------------------- |
