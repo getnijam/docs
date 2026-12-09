@@ -2,7 +2,7 @@
 title: Hosted sandbox limits
 description: What nijam.dev allows, what happens when an organization reaches 1,000 test results in a monthly cycle, and what to do when you need more.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 [nijam.dev](https://www.nijam.dev) is the hosted sandbox: a free instance of Nijam for trying it on your

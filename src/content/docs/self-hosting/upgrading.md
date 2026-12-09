@@ -2,7 +2,7 @@
 title: Upgrading
 description: Upgrade a self-hosted Nijam instance. Back up Postgres, pull the new images and restart. Migrations run on boot.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 An upgrade is two commands. The API migrates the database by itself when it starts, so back up Postgres
@@ -23,7 +23,9 @@ The user and the database name are the ones in your `DATABASE_URL`. If you use y
 the backup the way you normally do for that server: a snapshot, or `pg_dump` against the same
 connection string.
 
-Traces, screenshots and videos live in the bucket, not in Postgres. This backup does not include them.
+Traces, screenshots and videos live in the bucket, not in Postgres. This backup does not include them:
+[Running it for a team](/self-hosting/running-for-a-team/#back-up-the-bundled-services) shows how to
+back up the bundled storage too.
 
 ## 2. Pull and restart
 
