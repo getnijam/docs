@@ -1,23 +1,21 @@
 ---
 title: Organizations
-description: How organizations, roles and permissions, members, seats, invitations, verified domains, and auto-join work in Nijam.
+description: How organizations, roles and permissions, members, invitations, and usage work in Nijam.
 sidebar:
   order: 1
 ---
 
 An **organization** is the top-level container in Nijam. It holds your [projects](/concepts/projects/),
-your runs, your team, and your billing. When you sign in, you land on a picker of the organizations you
-belong to.
+your runs, and your team. When you sign in, you land on a picker of the organizations you belong to.
 
 ## Roles and permissions
 
 Every member of an organization has one of two roles:
 
-- **Admin** - full control. Admins manage people (invite, remove, change roles), manage billing (upgrade,
-  see charges, manage the subscription), edit organization settings, delete runs, and delete the
-  organization.
-- **Member** - full access to the day-to-day work. Members view everyone and everything, and create and
-  edit projects, runs, and secret keys. They **can't** manage people, billing, or organization settings.
+- **Admin**: full control. Admins manage people (invite, remove, change roles), edit organization
+  settings, delete runs, and delete the organization.
+- **Member**: full access to the day-to-day work. Members view everyone and everything, and create and
+  edit projects, runs, and secret keys. They **can't** manage people or organization settings.
 
 The person who **creates** an organization becomes its first admin. Admins promote or demote members from
 the **Users** screen (pick a role from the dropdown next to each member).
@@ -32,26 +30,20 @@ the **Users** screen (pick a role from the dropdown next to each member).
 | Delete a project                         |   ✓   |   -    |
 | Delete a run                             |   ✓   |   -    |
 | Invite / remove members, change roles    |   ✓   |   -    |
-| Manage billing & see charges             |   ✓   |   -    |
 | Edit organization settings (name, logo)  |   ✓   |   -    |
 | Delete the organization                  |   ✓   |   -    |
 
-Members still open the **Users** and **Billing** screens - read-only. On Billing they see usage (tests and
-seats) but never amounts; when metered overage is in effect they're shown a "contact an admin" note
-instead of a figure.
+Members can still open the **Users** screen, read-only. The **Usage** screen is the same for everyone in
+the organization: the test results reported in the current cycle, and the limits set on the instance.
 
 :::note
 An organization must always have at least one admin - you can't remove or demote the last one.
 :::
 
-## Seats
+## Members
 
-Each member counts as one **seat**. Your plan sets the seat limit:
-
-- **Free** - up to **3 seats**.
-- **Pro** - **unlimited seats**.
-
-See [Plans](/billing/plans/) for the full comparison.
+There is no member limit. An organization can have any number of members, on the hosted sandbox and on
+an instance you run yourself.
 
 ## Invitations
 
@@ -61,48 +53,30 @@ invitee joins as a **member** (the default) or an **admin**. They receive an inv
 is tied to the email it was sent to - accepting it from a different account shows a "wrong account"
 prompt so you can switch.
 
-## Verified domains
+On an instance with [sign-up turned off](/self-hosting/configuration/#turning-sign-up-off), an invitation
+is the only way to get an account without single sign-on. Invitations are sent by email, so a
+self-hosted instance needs a [mailer](/self-hosting/configuration/#email) for them. Without one, the
+invite link is only printed in the API log.
 
-Some features act on the **email domains your organization owns**: [single sign-on](/account/sso/) and
-auto-join (below). You prove ownership once, in **Org settings → Domains**:
+## Joining through single sign-on
 
-1. Add a domain (e.g. `company.com`). Public domains like `gmail.com` or `outlook.com` can't be used.
-2. Publish the **DNS TXT record** Nijam shows (a name and a value) at your DNS provider.
-3. Click **Verify**. DNS changes can take a few minutes to propagate.
+On a self-hosted instance with [single sign-on](/self-hosting/single-sign-on/), the operator can name
+one organization that everyone who signs in through the identity provider is added to, as a member. See
+[Add people to an organization automatically](/self-hosting/single-sign-on/#add-people-to-an-organization-automatically).
 
-Verifying a domain is a **Pro**, **admin-only** action, and a domain can be claimed by only one
-organization. Once verified, the same domain can be used for single sign-on and for auto-join; both read
-the same list of verified domains.
-
-## Auto-join by verified domain
-
-Instead of inviting teammates one by one, an admin can let anyone with a verified email on a domain you
-own join the organization themselves.
-
-Both steps live in **Org settings → Domains**:
-
-1. Verify the domain (above).
-2. Turn on **auto-join** for that verified domain.
-
-After that, when someone whose email is on the domain signs in, by any method (SSO, email/password, or
-social), and who has **verified their own email**, Nijam shows them a **"Join {org}"** prompt on their
-organization picker and profile. They become a **member** when they click it. Nijam never adds people
-silently: joining is always an explicit action.
-
-Auto-join is a **Pro** feature and only **admins** can turn it on. Turning the toggle off, or removing the
-domain, stops new self-serve joins; people who already joined stay members.
-
-:::note
-Auto-join and **enforced** single sign-on are opposites for a given domain: auto-join lets people sign in
-with a password to join, so a domain you've enabled auto-join on is exempt from SSO enforcement. Use
-auto-join for open, self-serve teams, and enforced SSO for domains where the identity provider is the only
-way in.
-:::
+Without that setting, signing in through the provider gives a person an account but no organization.
+They still need an invitation.
 
 ## Creating organizations
 
-Every user can create up to **2 organizations**. This keeps automated/abusive sign-ups in check; it isn't
-a limit on how many orgs you can *belong* to (you can be a member of any number via invitations).
+How many organizations an account can create depends on the instance:
+
+- **On nijam.dev**, the hosted sandbox, an account can create **1 organization**.
+- **On an instance you run**, there is no limit unless the operator sets
+  [`MAX_ORGS_PER_USER`](/self-hosting/configuration/#limits).
+
+The limit counts organizations you *create*, not organizations you *belong* to. Joining by invitation is
+never limited, so you can be a member of any number.
 
 ## Deleting an organization
 
@@ -113,8 +87,12 @@ pending invitations, and the logo.
 You must **delete all of its projects first** - an organization with projects can't be deleted. This is a
 guard against wiping a lot of run history behind a single click.
 
-## Billing scope
+## Usage
 
-Billing is **per organization** - each org has its own plan, usage cycle, and invoice. Upgrading one org
-to Pro doesn't change another. Only **admins** can manage it, from the org's [Billing](/billing/plans/)
-screen.
+Usage is counted **per organization**. Each organization has its own monthly cycle, which starts on the
+day of the month the organization was created, and its own count of test results. One organization
+reaching a limit does not affect another.
+
+An instance only has a limit if its operator set one. See
+[What counts toward usage](/concepts/runs-and-tests/#what-counts-toward-usage) and
+[Hosted sandbox limits](/self-hosting/hosted-sandbox/).

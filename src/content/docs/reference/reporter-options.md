@@ -15,7 +15,7 @@ Vitest reporters expose the [same options](#pytest-and-vitest-equivalents) under
 | -------------- | --------- | -------- | ----------------------- | -------------------------------------------------------------------------------------------- |
 | `apiKey`       | `string`  | yes      | -                       | API key from the Nijam dashboard. Store as a CI secret.                                       |
 | `projectId`    | `string`  | yes      | -                       | Project ID (UUID) from the dashboard.                                                         |
-| `apiUrl`       | `string`  | no       | `https://api.nijam.dev` | API base URL. Defaults to the hosted Nijam API - you don't normally need to set this.         |
+| `apiUrl`       | `string`  | no       | `https://api.nijam.dev` | API base URL. The default is the hosted sandbox. Set it to report to [your own instance](/self-hosting/deploy/#point-a-reporter-at-your-instance). |
 | `environment`  | `string`  | no       | -                       | Free-form deploy tag (e.g. `"staging"`). Adds a dashboard filter; omitted runs show **Unset**. |
 | `uploadSource` | `boolean` | no       | `true`                  | Upload spec source for inline rendering. `false` to opt out.                                  |
 | `silent`       | `boolean` | no       | `false`                 | Suppress all `[nijam]` log lines.                                                            |

@@ -7,7 +7,9 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-This guide takes you from a fresh account to seeing your first run in the dashboard.
+This guide takes you from a fresh account to seeing your first run in the dashboard. It uses
+[nijam.dev](https://www.nijam.dev), the hosted sandbox. On an instance you run, the steps are the same
+at your own dashboard URL: see [Deploy](/self-hosting/deploy/) first.
 
 <Steps>
 
@@ -22,10 +24,17 @@ This guide takes you from a fresh account to seeing your first run in the dashbo
      Google/GitHub-only account, use **Forgot password** to set one.)
    </Aside>
 
+   <Aside type="note">
+     nijam.dev records up to **100 test results per organization per month**. A larger suite reaches
+     that in one run. See [Hosted sandbox limits](/self-hosting/hosted-sandbox/). An instance you run
+     has no limit unless you set one.
+   </Aside>
+
 2. **Create an organization.**
 
    An [organization](/concepts/organizations/) holds your projects, runs, and team. Create one (or accept
-   an invite to an existing one). Every new account can create up to **2 organizations**.
+   an invite to an existing one). On nijam.dev an account can create **one organization**; an instance
+   you run has no such limit unless its operator sets one.
 
 3. **Create a project and copy its ID.**
 
@@ -50,6 +59,8 @@ This guide takes you from a fresh account to seeing your first run in the dashbo
 5. **Install the reporter and wire it up.**
 
    Pick your framework. (For pnpm/yarn and the full reference, see [Installation](/reporter/playwright/installation/).)
+   Reporting to your own instance? Also
+   [set the API URL](/self-hosting/deploy/#point-a-reporter-at-your-instance).
 
    <Tabs syncKey="framework">
    <TabItem label="Playwright">

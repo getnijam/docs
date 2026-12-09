@@ -47,15 +47,24 @@ in Nijam always match the ones your framework prints.
 
 ## What counts toward usage
 
-Your plan's allowance is measured in **credits**, summed across all runs in a billing cycle. Credits are
-framework-weighted: **1 credit = 1 Playwright test = 100 pytest/Vitest tests**. A Playwright run with 200
-tests contributes 200 credits; the same number of pytest/Vitest tests contributes 2. Retries that store
-an additional result count too.
+Usage is counted in **test results**. One stored test result is one test, and Playwright, pytest and
+Vitest all count the same. A run of 200 tests with no retries adds 200.
 
-- **Free** caps at **1,000 credits per cycle** and blocks further uploads once reached.
-- **Pro** includes **10,000 per cycle**, then bills overage per credit - it never blocks.
+- **Retries count.** A test that fails twice and passes on the third attempt stores three results.
+- **Shards count.** Every shard's results are added to the same organization's total.
+- **The total is per organization, per monthly cycle.** The cycle starts on the day of the month the
+  organization was created and resets at midnight UTC.
 
-See [Usage & billing cycles](/billing/usage/) for the details.
+The count only matters on an instance with a limit:
+
+- **An instance you run** has no limit unless its operator sets
+  [`MAX_TESTS_PER_MONTH`](/self-hosting/configuration/#limits).
+- **nijam.dev**, the hosted sandbox, allows **100 test results per organization per cycle**. Past that,
+  results are not recorded until the cycle resets. Your CI is never failed.
+
+See [Hosted sandbox limits](/self-hosting/hosted-sandbox/) for what happens at the limit, and
+[How the monthly cycle counts](/self-hosting/configuration/#how-the-monthly-cycle-counts) for the exact
+rules.
 
 ## Deleting a run
 

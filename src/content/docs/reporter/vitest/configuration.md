@@ -51,7 +51,7 @@ All options are passed to the `NijamReporter` constructor.
 | -------------- | -------- | ----------------------- | --------------------------------------------------------------------------------------------------- |
 | `apiKey`       | yes      | -                       | API key from the Nijam dashboard. Store it as a CI secret.                                           |
 | `projectId`    | yes      | -                       | The project's ID (UUID) from the dashboard.                                                          |
-| `apiUrl`       | no       | `https://api.nijam.dev` | API base URL. Also settable via `NIJAM_API_URL`. You don't normally need to set this.                |
+| `apiUrl`       | no       | `https://api.nijam.dev` | API base URL. The default is the hosted sandbox. Set it to report to [your own instance](/self-hosting/deploy/#point-a-reporter-at-your-instance), for example from `NIJAM_API_URL` as in the full config above. |
 | `environment`  | no       | -                       | Free-form deploy tag (e.g. `"staging"`). Adds a run filter. Runs without it show as **Unset**.       |
 | `uploadSource` | no       | `true`                  | Upload test source so the dashboard renders tests inline. Set `false` to opt out.                   |
 | `autoComplete` | no       | `true`                  | Finalize the run when the suite ends. Set `false` (or `NIJAM_AUTO_COMPLETE=false`) for fan-out CI.   |

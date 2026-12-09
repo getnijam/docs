@@ -1,0 +1,250 @@
+---
+title: Deploy
+description: Run Nijam on your own infrastructure with Docker Compose. What you need, the four commands, and what to set before your team uses it.
+sidebar:
+  order: 1
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Nijam is open source under the MIT license. An instance you run has every feature, including
+[single sign-on](/self-hosting/single-sign-on/), and no limits unless you set them.
+
+The deploy repo, [getnijam/nijam](https://github.com/getnijam/nijam), holds a Compose file, an
+`.env.example` and the deploy guide. It contains no application code: the API and the dashboard are
+pulled as published images.
+
+:::caution[An instance starts empty]
+Nothing moves history from nijam.dev to your instance. There is no export and no import. Your instance
+starts with no runs, new project IDs and new API keys. See [Moving from nijam.dev](#moving-from-nijamdev).
+:::
+
+## What you need
+
+- **Docker** with Compose v2 (the `docker compose` command).
+- **A machine your CI can reach.** Reporters send results from CI to the API, so the API has to be
+  reachable from your runners, and the dashboard from your team's browsers.
+- **A domain**, for anything past a local trial: one hostname for the dashboard and one for the API,
+  with TLS in front of both. For a local trial, `localhost` works and needs nothing else.
+
+Postgres and object storage are bundled. You can [replace either with your own](#use-your-own-postgres-or-bucket).
+
+## Quick start
+
+```bash
+git clone https://github.com/getnijam/nijam
+cd nijam
+cp .env.example .env
+docker compose up -d
+```
+
+The dashboard is at `http://localhost:3000` and the API at `http://localhost:8787`. Open the dashboard
+and [create the first account](#create-the-first-account) now, before you do anything else.
+
+## What the Compose file runs
+
+| Service   | Runs                       | Default address         | What it does                                                                 |
+| --------- | -------------------------- | ----------------------- | ---------------------------------------------------------------------------- |
+| `db`      | Postgres 17                | -                       | Accounts, organizations, projects, runs and test results.                    |
+| `storage` | Versity S3 Gateway         | `http://localhost:9000` | S3-compatible object storage for traces, screenshots and videos.             |
+| `api`     | `ghcr.io/getnijam/api`     | `http://localhost:8787` | The API. Reporters and the dashboard talk to it.                             |
+| `web`     | `ghcr.io/getnijam/web-app` | `http://localhost:3000` | The dashboard.                                                               |
+
+The API applies database migrations on every boot. There is no separate migration step, on the first
+start or on an [upgrade](/self-hosting/upgrading/).
+
+Before you rely on the bundled `db` and `storage`, read the `volumes` section of `docker-compose.yml`.
+That is where your history and your artifacts live, and it is what you have to back up.
+
+## Set your URLs
+
+Two variables tell Nijam where it lives. Each is an origin: scheme and host, with no path and no trailing
+slash. The quick start runs on the `localhost` addresses above. Change both before you put the instance on
+a domain.
+
+| Variable         | Set it to                                             | Used for                                                                                                                                             |
+| ---------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WEB_URL`        | Where people open the dashboard.                      | Links in emails (verification, password reset, invitations). The API accepts browser requests from this origin only.                                 |
+| `API_PUBLIC_URL` | Where the API is reachable from browsers and from CI. | The dashboard reads it when it starts, to find the API. Every redirect URI is built from it: single sign-on, Google and GitHub sign-in, Slack, GitHub, GitLab. |
+
+```bash title=".env"
+WEB_URL=https://nijam.example.com
+API_PUBLIC_URL=https://api.nijam.example.com
+```
+
+Then:
+
+1. **Route the two hostnames.** Send the dashboard hostname to the `web` service on port `3000` and the
+   API hostname to the `api` service on port `8787`. The Compose file runs the four services above and
+   no reverse proxy: put your own proxy or load balancer in front and end TLS there.
+2. **Keep both hostnames on one site**, for example `nijam.example.com` and `api.nijam.example.com`.
+   The session cookie is `SameSite=Lax`, so a dashboard on one domain cannot stay signed in to an API on
+   an unrelated domain.
+3. **Give the bundled storage a public address too**, if you keep it. Browsers download traces,
+   screenshots and videos straight from storage. Set `S3_PUBLIC_ENDPOINT` to the address browsers use
+   when it differs from the one the API uses. With the bundled storage the API uses `http://storage:9000`
+   and a browser on the same machine uses `http://localhost:9000`. On a domain, route a hostname to the
+   `storage` service as well and set `S3_PUBLIC_ENDPOINT` to it. See
+   [Storage providers](/self-hosting/configuration/#storage-providers).
+4. **Apply the change** with `docker compose up -d`.
+
+The API and the dashboard read their environment when the container starts. `docker compose up -d`
+recreates the containers whose settings changed. `docker compose restart` does not: it starts the same
+containers again with the old values.
+
+The other variables are in [Configuration](/self-hosting/configuration/).
+
+## Create the first account
+
+Open the dashboard URL and sign up **right after the first boot**.
+
+Sign-up asks you to verify your email. Until you [set up email](#email), the verification link is
+printed in the API log:
+
+```bash
+docker compose logs api
+```
+
+Why right away: when sign-up is turned off with
+[`SIGNUP_DISABLED=true`](/self-hosting/configuration/#turning-sign-up-off), it still works while the
+instance has no accounts at all, so that you can create yours. Whoever reaches the form first gets that
+account. If that is someone else, they get an account with no organization and no data, and you are
+locked out of the form. To recover, unset `SIGNUP_DISABLED`, run `docker compose up -d`, sign up, then
+set it again.
+
+With sign-up left open, anyone who can reach the dashboard can create an account at any time. Turn it
+off on an instance that is private to your company.
+
+The first account has no special rights. Roles belong to
+[organizations](/concepts/organizations/#roles-and-permissions): whoever creates an organization is its
+first admin.
+
+Next, create an organization and a project and generate an API key. The
+[Quickstart](/getting-started/quickstart/) covers this from step 2.
+
+## Email
+
+Nijam sends three kinds of email: email verification, password reset and invitations. Without a mailer
+nothing is sent, and each email's link is printed in the API log instead (`docker compose logs api`).
+
+That is enough for a trial. For a team, set up SMTP: see
+[Email](/self-hosting/configuration/#email). Invitations need it most, because the person you invite
+cannot read your API log.
+
+## Set the encryption key
+
+`SECRET_ENCRYPTION_KEY` encrypts the secrets the API stores and reads back: two-factor authentication
+keys, Slack and GitLab tokens, and the state of a single sign-on sign-in. Check that your `.env` has a
+value for it before your team starts using the instance. Generate one with:
+
+```bash
+openssl rand -base64 32
+```
+
+Keep it stable afterwards. See [Encryption key](/self-hosting/configuration/#encryption-key).
+
+## Point a reporter at your instance
+
+Reporters send to `https://api.nijam.dev` unless you tell them otherwise. Give them your
+`API_PUBLIC_URL`. The project ID and the API key must come from your instance: the ones from nijam.dev
+do not exist on it.
+
+<Tabs syncKey="framework">
+<TabItem label="Playwright">
+
+Set the `apiUrl` option. Reading it from `NIJAM_API_URL` keeps the URL out of the config file:
+
+```ts title="playwright.config.ts" {5}
+reporter: [
+  ['@nijam/pw-reporter', {
+    apiKey: process.env.NIJAM_API_KEY,
+    projectId: '<your-project-uuid>',
+    apiUrl: process.env.NIJAM_API_URL,
+  }],
+],
+```
+
+</TabItem>
+<TabItem label="pytest">
+
+The plugin reads `NIJAM_API_URL` by itself. There is nothing to add to `pytest.ini`:
+
+```sh
+export NIJAM_API_URL=https://api.nijam.example.com
+```
+
+The ini key `nijam_api_url` does the same. When both are set, the environment variable wins.
+
+</TabItem>
+<TabItem label="Vitest">
+
+Set the `apiUrl` option. Reading it from `NIJAM_API_URL` keeps the URL out of the config file:
+
+```ts title="vitest.config.ts" {4}
+new NijamReporter({
+  apiKey: process.env.NIJAM_API_KEY,
+  projectId: '<your-project-uuid>',
+  apiUrl: process.env.NIJAM_API_URL,
+}),
+```
+
+</TabItem>
+</Tabs>
+
+Then set `NIJAM_API_URL` in CI, next to `NIJAM_API_KEY`:
+
+```yaml title=".github/workflows/e2e.yml"
+env:
+  NIJAM_API_KEY: ${{ secrets.NIJAM_API_KEY }}
+  NIJAM_API_URL: https://api.nijam.example.com
+```
+
+Three things to check:
+
+- **An empty URL falls back to nijam.dev.** If `NIJAM_API_URL` is missing or blank, the reporter sends to
+  `https://api.nijam.dev`, which does not know your key. Nothing is recorded and your CI is not failed,
+  so look for the `[nijam]` lines in the CI log on the first run.
+- **The command line tools read the same variable.** `nijam-pw`, `nijam-pytest` and `nijam-vitest`
+  (used to [re-run only failed tests](/guides/rerun-failed-tests/)) and the
+  [MCP server](/integrations/mcp/) all read `NIJAM_API_URL`.
+- **Hand-written API calls need your URL.** If a CI step calls the API with `curl`, such as the manual
+  `POST /v1/runs/complete` step in the CI integration guides, replace `https://api.nijam.dev` with your
+  API URL.
+
+## Use your own Postgres or bucket
+
+The bundled `db` and `storage` services exist so that the quick start needs nothing else. Both can be
+replaced. The API works the same with either.
+
+**Postgres.** Set `DATABASE_URL` to any Postgres 14 or newer. Use a database dedicated to Nijam, and a
+role that may create tables in it: the API creates and migrates its own tables on boot.
+
+**Bucket.** Set `STORAGE_PROVIDER` and that provider's variables. AWS S3, Cloudflare R2, MinIO, Google
+Cloud Storage and Azure Blob Storage are supported: see
+[Storage providers](/self-hosting/configuration/#storage-providers) for the variables and for the CORS
+rule the bucket needs.
+
+A bundled service you no longer use can come out of your copy of `docker-compose.yml`, together with
+any `depends_on` entry that names it.
+
+Changing `DATABASE_URL` or the bucket later does not move existing data. Choose before your team starts
+reporting.
+
+## Moving from nijam.dev
+
+History does not move. There is no export from nijam.dev and no import into an instance, so your
+instance starts empty: no runs, no test history, no flakiness scores.
+
+To switch a project over:
+
+1. Create the organization and the project on your instance. The project gets a new ID.
+2. Generate a new API key there.
+3. Change the reporter's API URL, project ID and API key.
+
+New runs land on your instance from the next CI run. Runs already on nijam.dev stay there.
+
+## Next steps
+
+- [Configuration](/self-hosting/configuration/): every environment variable, including the optional limits.
+- [Single sign-on](/self-hosting/single-sign-on/): sign in through your identity provider.
+- [Upgrading](/self-hosting/upgrading/): pull, restart, and back up first.
