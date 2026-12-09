@@ -1,11 +1,11 @@
 ---
 title: Upgrading
-description: Upgrade a self-hosted Nijam instance. Back up Postgres, pull the new images and restart. Migrations run on boot.
+description: Upgrade a self-hosted Nijam instance. Back up Postgres, update the deploy repo, pull the new images and restart. Migrations run on boot.
 sidebar:
   order: 7
 ---
 
-An upgrade is two commands. The API migrates the database by itself when it starts, so back up Postgres
+An upgrade is three commands. The API migrates the database by itself when it starts, so back up Postgres
 before you run them.
 
 ## 1. Back up Postgres
@@ -27,19 +27,26 @@ Traces, screenshots and videos live in the bucket, not in Postgres. This backup 
 [Running it for a team](/self-hosting/running-for-a-team/#back-up-the-bundled-services) shows how to
 back up the bundled storage too.
 
-## 2. Pull and restart
+## 2. Update, pull and restart
 
-Run these in the folder that holds your `docker-compose.yml`:
+Run these in your clone of the [deploy repo](https://github.com/getnijam/nijam), the folder that holds
+`docker-compose.yml`:
 
 ```bash
+git pull
 docker compose pull
 docker compose up -d
 ```
 
-`docker compose pull` fetches the image versions your `docker-compose.yml` names. If your copy pins a
-version, change it first. To pick up changes to the Compose file or to `.env.example`, update your
-clone of the [deploy repo](https://github.com/getnijam/nijam) with `git pull` and compare
-`.env.example` with your `.env`.
+`docker-compose.yml` names the release your instance runs, for both images. `git pull` moves it to the
+newest release, along with any change that release needs in the Compose file, so until you pull, your
+instance stays on the release it runs. Afterwards, compare `.env.example` with your `.env` for new
+settings.
+
+- If `NIJAM_VERSION` is set in your `.env`, it overrides the Compose file: change it to the new version
+  or remove it.
+- If you edited `docker-compose.yml`, for example to use your own Postgres, commit your edits in your
+  clone first, so `git pull` can merge the release's changes into them.
 
 ## 3. Check that it came up
 
@@ -60,7 +67,8 @@ boot instead of being ignored.
 ## Going back
 
 Migrations only move forward. To return to the version you had, restore the backup from step 1 and
-start the images you ran before. Results reported after the backup are lost.
+start the images you ran before: set `NIJAM_VERSION` in `.env` to that version, then run
+`docker compose up -d`. Results reported after the backup are lost.
 
 ## Reporters
 
